@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistants for Small Business — 24/7 Customer Support on Auto-Pilot</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Hero */
+        .hero { padding: 80px 0 60px; text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+        .hero .highlight { color: #e94560; }
+        .hero p { font-size: 1.25rem; opacity: 0.85; max-width: 600px; margin: 0 auto 32px; }
+        .cta-btn { display: inline-block; background: #e94560; color: white; padding: 16px 40px; border-radius: 8px; text-decoration: none; font-size: 1.1rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,69,96,0.3); }
+        .cta-btn.outline { background: transparent; border: 2px solid rgba(255,255,255,0.3); margin-left: 12px; }
+        .cta-btn.outline:hover { border-color: white; }
+
+        /* Problem */
+        .problem { padding: 60px 0; }
+        .problem h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+        .problem-card { background: white; padding: 28px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .problem-card .icon { font-size: 2rem; margin-bottom: 12px; }
+        .problem-card h3 { margin-bottom: 8px; font-size: 1.1rem; }
+        .problem-card p { color: #666; font-size: 0.95rem; }
+
+        /* Products */
+        .products { padding: 60px 0; background: #f0f0f5; }
+        .products h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .product-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08); transition: transform 0.2s; }
+        .product-card:hover { transform: translateY(-4px); }
+        .product-header { padding: 28px 28px 20px; }
+        .product-header .emoji { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+        .product-header h3 { font-size: 1.3rem; margin-bottom: 8px; }
+        .product-header p { color: #666; font-size: 0.95rem; }
+        .product-features { padding: 0 28px 20px; }
+        .product-features li { padding: 6px 0; color: #444; font-size: 0.9rem; }
+        .product-footer { padding: 20px 28px 28px; display: flex; align-items: center; justify-content: space-between; }
+        .price { font-size: 1.5rem; font-weight: 700; }
+        .price span { font-size: 0.9rem; font-weight: 400; color: #999; }
+        .buy-btn { background: #1a1a2e; color: white; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+        .buy-btn:hover { background: #e94560; }
+
+        /* Comparison */
+        .comparison { padding: 60px 0; }
+        .comparison h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        th { background: #1a1a2e; color: white; padding: 16px 20px; text-align: left; }
+        td { padding: 14px 20px; border-bottom: 1px solid #eee; }
+        tr:last-child td { border-bottom: none; }
+        .check { color: #2ecc71; }
+
+        /* How it works */
+        .steps { padding: 60px 0; background: #f0f0f5; }
+        .steps h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        .step { display: flex; gap: 24px; max-width: 700px; margin: 0 auto 32px; align-items: flex-start; }
+        .step-num { background: #1a1a2e; color: white; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; flex-shrink: 0; }
+        .step-content h3 { margin-bottom: 4px; font-size: 1.1rem; }
+        .step-content p { color: #666; }
+
+        /* Testimonials */
+        .testimonials { padding: 60px 0; }
+        .testimonials h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        .testimonial { background: white; padding: 32px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); max-width: 600px; margin: 0 auto 24px; }
+        .testimonial p { font-style: italic; color: #444; margin-bottom: 12px; }
+        .testimonial .author { font-weight: 600; color: #1a1a2e; }
+
+        /* FAQ */
+        .faq { padding: 60px 0; background: #f0f0f5; }
+        .faq h2 { font-size: 2rem; text-align: center; margin-bottom: 40px; }
+        .faq-item { background: white; padding: 20px 24px; border-radius: 8px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+        .faq-item h4 { margin-bottom: 6px; }
+        .faq-item p { color: #666; font-size: 0.95rem; }
+
+        /* Footer CTA */
+        .footer-cta { padding: 60px 0; text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; }
+        .footer-cta h2 { font-size: 2rem; margin-bottom: 16px; }
+        .footer-cta p { opacity: 0.85; margin-bottom: 32px; }
+
+        footer { padding: 32px 0; text-align: center; color: #999; font-size: 0.85rem; border-top: 1px solid #eee; }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .cta-btn { width: 100%; text-align: center; display: block; margin-bottom: 8px; }
+            .cta-btn.outline { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>Give Your Business an <span class="highlight">AI Assistant</span> That Works 24/7</h1>
+        <p>Ready-to-deploy AI agents for small businesses. Handle customer questions, bookings, and inquiries automatically — on messaging apps your customers already use.</p>
+        <a href="#templates" class="cta-btn">Browse Templates — $99+</a>
+        <a href="#how" class="cta-btn outline">See How It Works</a>
+    </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+    <div class="container">
+        <h2>Sound Familiar?</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon">📱</div>
+                <h3>Missed calls after hours</h3>
+                <p>30% of customer calls go unanswered outside business hours. That's revenue walking away.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">🔄</div>
+                <h3>Same questions all day</h3>
+                <p>"What are your hours?" "Do you deliver?" "How much does it cost?" Answering these 40x a day wastes hours.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">💰</div>
+                <h3>Hiring is expensive</h3>
+                <p>A receptionist costs $3,000+/month and only works 8 hours a day. An AI assistant costs less than 5% of that.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="templates">
+    <div class="container">
+        <h2>Pick Your Industry, Launch in 20 Minutes</h2>
+        <div class="product-grid">
+
+            <div class="product-card">
+                <div class="product-header">
+                    <span class="emoji">🍽️</span>
+                    <h3>Restaurant AI Assistant</h3>
+                    <p>Menu info, reservations, dietary questions, delivery links — all automated.</p>
+                </div>
+                <ul class="product-features">
+                    <li>Full menu integration with dietary tags</li>
+                    <li>Reservation handling protocol</li>
+                    <li>Allergen-safe responses</li>
+                    <li>After-hours auto-responder</li>
+                    <li>Brand voice customization guide</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price">$149</div>
+                    <a href="#" class="buy-btn" onclick="window.open('YOUR_GUMROAD_RESTAURANT_URL','_blank')">Get Template</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header">
+                    <span class="emoji">🏠</span>
+                    <h3>Real Estate AI Assistant</h3>
+                    <p>Property inquiries, showings, neighborhood info, and buyer qualification.</p>
+                </div>
+                <ul class="product-features">
+                    <li>Property inquiry handling</li>
+                    <li>Showing scheduling protocol</li>
+                    <li>Buyer qualification flow</li>
+                    <li>Fair housing compliance built in</li>
+                    <li>Seller consultation booking</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price">$179</div>
+                    <a href="#" class="buy-btn" onclick="window.open('YOUR_GUMROAD_REALESTATE_URL','_blank')">Get Template</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header">
+                    <span class="emoji">🛍️</span>
+                    <h3>Retail AI Assistant</h3>
+                    <p>Product info, stock questions, gift recommendations, and order tracking.</p>
+                </div>
+                <ul class="product-features">
+                    <li>Product catalog integration</li>
+                    <li>Gift recommendation engine</li>
+                    <li>Stock/inventory awareness</li>
+                    <li>Return & exchange policy handling</li>
+                    <li>Loyalty program support</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price">$129</div>
+                    <a href="#" class="buy-btn" onclick="window.open('YOUR_GUMROAD_RETAIL_URL','_blank')">Get Template</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header">
+                    <span class="emoji">💼</span>
+                    <h3>Professional Services</h3>
+                    <p>Appointments, credentials, intake forms, and FAQ for lawyers, dentists, consultants.</p>
+                </div>
+                <ul class="product-features">
+                    <li>Professional appointment booking</li>
+                    <li>New client intake flow</li>
+                    <li>Credential & background display</li>
+                    <li>Insurance & billing FAQ</li>
+                    <li>Professional boundaries built in</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price">$179</div>
+                    <a href="#" class="buy-btn" onclick="window.open('YOUR_GUMROAD_PROFSERVICES_URL','_blank')">Get Template</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-header">
+                    <span class="emoji">🔧</span>
+                    <h3>Contractor / Home Services</h3>
+                    <p>Service requests, emergencies, estimates, scheduling — built for trades.</p>
+                </div>
+                <ul class="product-features">
+                    <li>Emergency dispatch protocol</li>
+                    <li>Service request handling</li>
+                    <li>Free estimate scheduling</li>
+                    <li>Warranty claim routing</li>
+                    <li>Service area confirmation</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price">$149</div>
+                    <a href="#" class="buy-btn" onclick="window.open('YOUR_GUMROAD_CONTRACTOR_URL','_blank')">Get Template</a>
+                </div>
+            </div>
+
+            <div class="product-card" style="background: #1a1a2e; color: white;">
+                <div class="product-header">
+                    <span class="emoji">📦</span>
+                    <h3 style="color: white;">All 5 Templates Bundle</h3>
+                    <p style="color: rgba(255,255,255,0.7);">Get every template at a discount. Resell or use for multiple clients.</p>
+                </div>
+                <ul class="product-features" style="color: rgba(255,255,255,0.9);">
+                    <li>All 5 industry templates</li>
+                    <li>Complete setup & customization guides</li>
+                    <li>Resale rights included</li>
+                    <li>Priority support</li>
+                    <li>Future template updates included</li>
+                </ul>
+                <div class="product-footer">
+                    <div class="price" style="color: white;">$349</div>
+                    <a href="#" class="buy-btn" style="background: #e94560;" onclick="window.open('YOUR_GUMROAD_BUNDLE_URL','_blank')">Get Bundle →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="steps" id="how">
+    <div class="container">
+        <h2>How It Works</h2>
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <h3>Pick & Purchase</h3>
+                <p>Choose the template for your industry. Pay once, download instantly.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <h3>Fill In Your Info</h3>
+                <p>Replace the placeholders with your business details. Takes 10 minutes.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <h3>Connect Your Bot</h3>
+                <p>Create a Telegram bot with @BotFather (free, 5 min). Drop in the token.</p>
+            </div>
+        </div>
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <h3>Launch & Relax</h3>
+                <p>Start the agent. It runs 24/7. Customers message, it responds. You get back to work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison -->
+<section class="comparison">
+    <div class="container">
+        <h2>AI Assistant vs Traditional Options</h2>
+        <table>
+            <tr><th></th><th>AI Assistant</th><th>Hiring Staff</th><th>Call Center</th></tr>
+            <tr><td><strong>Monthly Cost</strong></td><td>$10-20 (API only)</td><td>$3,000+</td><td>$500-2,000</td></tr>
+            <tr><td><strong>Hours</strong></td><td><span class="check">24/7/365</span></td><td>8 hr/day</td><td>Business hours</td></tr>
+            <tr><td><strong>Setup Time</strong></td><td>20-30 min</td><td>2-4 weeks</td><td>1-2 weeks</td></tr>
+            <tr><td><strong>Concurrent Chats</strong></td><td><span class="check">Unlimited</span></td><td>1 at a time</td><td>Per agent hired</td></tr>
+            <tr><td><strong>Response Time</strong></td><td><span class="check">Instant</span></td><td>Minutes</td><td>Minutes</td></tr>
+            <tr><td><strong>Training Needed</strong></td><td><span class="check">Zero</span></td><td>2-4 weeks</td><td>1-2 weeks</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+    <div class="container">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+            <h4>Do I need technical skills?</h4>
+            <p>If you can copy and paste text, you can set this up. The guide walks you through every step. Total setup: about 20 minutes.</p>
+        </div>
+        <div class="faq-item">
+            <h4>What platform does it run on?</h4>
+            <p>Telegram for now (free, unlimited, great bot support). WhatsApp coming soon. Customers just message your bot like a contact.</p>
+        </div>
+        <div class="faq-item">
+            <h4>How much does it cost to operate?</h4>
+            <p>About $5-20/month in AI API usage, depending on message volume. That's it. No subscription fees to us.</p>
+        </div>
+        <div class="faq-item">
+            <h4>What if my assistant gives a wrong answer?</h4>
+            <p>The templates include escalation rules — when unsure, the bot directs customers to contact you directly. You can also update its knowledge base anytime by editing a simple text file.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Is this better than a website chatbot?</h4>
+            <p>Way better. Website chatbots only work when people are on your website. This lives on Telegram — customers can reach it from their phone, anytime, without visiting a site.</p>
+        </div>
+        <div class="faq-item">
+            <h4>Can I resell these?</h4>
+            <p>Yes! The Bundle includes resale rights. Buy the bundle, customize templates for clients, and charge them whatever you want. Keep 100% of your margin.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer CTA -->
+<section class="footer-cta">
+    <div class="container">
+        <h2>Ready to Automate Your Customer Communication?</h2>
+        <p>Pick your template, set it up in 20 minutes, and let AI handle the rest.</p>
+        <a href="#templates" class="cta-btn">Browse Templates</a>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>Built with Hermes Agent &copy; 2026 Roy. All templates include lifetime updates.</p>
+    </div>
+</footer>
+
+</body>
+</html>
